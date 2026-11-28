@@ -1010,23 +1010,24 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/PBEM00/proprietary/vendor/radio/qcril_database/upgrade/4_version_update_ecc_table.sql:$(TARGET_COPY_OUT_VENDOR)/radio/qcril_database/upgrade/4_version_update_ecc_table.sql \
     vendor/oppo/PBEM00/proprietary/vendor/radio/qcril_database/upgrade/5_version_update_ecc_table.sql:$(TARGET_COPY_OUT_VENDOR)/radio/qcril_database/upgrade/5_version_update_ecc_table.sql
 
-PRODUCT_PACKAGES +=
-    WfdService
-    CneApp
-    IWlanService
-    TimeService
-    QtiTelephonyService
-    ims
-    qcrilmsgtunnel
-    WfdCommon
-    tcmclient
-    qcrilhook
-    qti-telephony-common
-    android.hardware.gnss@2.0-service-qti
+PRODUCT_PACKAGES += \
+    WfdService \
+    CneApp \
+    IWlanService \
+    TimeService \
+    QtiTelephonyService \
+    ims \
+    qcrilmsgtunnel \
+    WfdCommon \
+    tcmclient \
+    qcrilhook \
+    qti-telephony-common \
+    android.hardware.gnss@2.0-service-qti \
     vendor.qti.gnss@3.0-service
 
 # U1 display stack prebuilts (drm_hwcomposer + minigbm/gbm_gralloc rpi5 LOS20 + mesa 23.3.3 self-built)
 # provenance: proprietary_vendor_oppo_PBEM00/README_U1_DISPLAY.md
+PRODUCT_COPY_FILES += \
     vendor/oppo/PBEM00/proprietary/vendor/bin/hw/android.hardware.graphics.composer@2.4-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.graphics.composer@2.4-service \
     vendor/oppo/PBEM00/proprietary/vendor/bin/hw/android.hardware.graphics.allocator@4.0-service.minigbm_gbm_mesa:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.graphics.allocator@4.0-service.minigbm_gbm_mesa \
     vendor/oppo/PBEM00/proprietary/vendor/etc/init/android.hardware.graphics.composer@2.4-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.composer@2.4-service.rc \
