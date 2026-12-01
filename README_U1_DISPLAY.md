@@ -9,7 +9,7 @@ CLO/QTI 显示栈已剥离(真源清单: k73 tools/_k73_u1_vendor_surgery.sh), �
 - bin/hw/android.hardware.graphics.allocator@4.0-service.minigbm_gbm_mesa (+rc)
 - lib64/hw/hwcomposer.drm.so          (ro.hardware.hwcomposer=drm 选名)
 - lib64/hw/android.hardware.graphics.mapper@4.0-impl.minigbm_gbm_mesa.so
-- lib64/libgbm_mesa.so(+.1 双名) / libgbm_mesa_wrapper.so / libminigbm_gralloc_gbm_mesa.so
+- lib64/libgbm_mesa_wrapper.so / libminigbm_gralloc_gbm_mesa.so
 - lib64/libdrm.so (rpi5 原件)
 
 ## mesa 23.3.3 freedreno(自建, NDK r27c API33 交叉)
@@ -20,6 +20,8 @@ c/cpp_link_args 带 -L u1prefix/lib -llog -lcutils -lnativewindow -static-libstd
 - lib64/hw/vulkan.freedreno.so    (turnip)
 - lib64/egl/libEGL_mesa.so / libGLESv2_mesa.so / libGLESv1_CM_mesa.so
 - lib64/libglapi.so
+- lib64/libgbm_mesa.so (+.1 同体, 与 msm_dri 同树构建, 含 msm_drm->msm 驱动名映射与 /vendor/lib64/dri 搜索路径)
+- libEGL_mesa.so 包含 minigbm gralloc4 多 fd 句柄场景下 getter3 平面数钳制修复
 🩸NDK 版 libnativewindow 是阉割版: ANativeWindow_dequeue/queue/getHardwareBuffer 需平台库
   (本树未携带, 由设备 /system/lib64/libnativewindow.so 运行时供给)。
 
