@@ -171,7 +171,7 @@ get_native_buffer_fds(struct ANativeWindowBuffer *buf, int fds[3])
 {
    native_handle_t *handle = (native_handle_t *)buf->handle;
 
-   if (!handle)
+   if (!handle || handle->numFds <= 0 || handle->numFds > 4)
       return 0;
 
    /*
@@ -179,10 +179,13 @@ get_native_buffer_fds(struct ANativeWindowBuffer *buf, int fds[3])
     * to be first. Access it directly to avoid a dependency on specific
     * gralloc versions.
     */
-   for (int i = 0; i < handle->numFds; i++)
+   /* minigbm may append one reserved-region fd to the plane fds.
+    * The fallback imports at most three planes; never copy a fourth fd. */
+   const int count = MIN2(handle->numFds, 3);
+   for (int i = 0; i < count; i++)
       fds[i] = handle->data[i];
 
-   return handle->numFds;
+   return count;
 }
 
 static int
@@ -277,10 +280,11 @@ get_yuv_buffer_info(struct dri2_egl_display *dri2_dpy,
       if (out_buf_info->num_planes == 3)
          out_buf_info->fds[2] = fds[0];
    } else {
-      assert(num_fds == out_buf_info->num_planes);
-      out_buf_info->fds[0] = fds[0];
-      out_buf_info->fds[1] = fds[1];
-      out_buf_info->fds[2] = fds[2];
+      /* Use only the YUV plane descriptors, not trailing metadata. */
+      if (num_fds < out_buf_info->num_planes)
+         return -EINVAL;
+      for (int i = 0; i < out_buf_info->num_planes; i++)
+         out_buf_info->fds[i] = fds[i];
    }
 
    return 0;
@@ -318,7 +322,8 @@ native_window_buffer_get_buffer_info(struct dri2_egl_display *dri2_dpy,
    if (num_planes == 0)
       return -EINVAL;
 
-   assert(num_planes == 1);
+   /* minigbm gralloc4 places RGB in fd 0 and metadata after it. */
+   num_planes = 1;
 
    drm_fourcc = get_fourcc(buf->format);
    if (drm_fourcc == -1) {

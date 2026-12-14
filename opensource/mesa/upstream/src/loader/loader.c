@@ -114,7 +114,13 @@ loader_get_kernel_driver_name(int fd)
       return NULL;
    }
 
-   driver = strndup(version->name, version->name_len);
+   /* The SDM670 DRM driver uses msm_drm, but the DRI module and its
+    * extension entry point are both named msm. */
+   if (version->name_len == sizeof("msm_drm") - 1 &&
+       !memcmp(version->name, "msm_drm", sizeof("msm_drm") - 1))
+      driver = strdup("msm");
+   else
+      driver = strndup(version->name, version->name_len);
    log_(driver ? _LOADER_DEBUG : _LOADER_WARNING, "using driver %s for %d\n",
         driver, fd);
 

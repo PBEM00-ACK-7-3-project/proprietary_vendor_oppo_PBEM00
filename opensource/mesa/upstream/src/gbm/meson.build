@@ -54,6 +54,8 @@ endif
 libgbm = shared_library(
   libgbm_name,
   files_gbm,
+  # Android ignores soversion; minigbm's GBM wrapper uses the major ABI name.
+  name_suffix : libgbm_name == 'gbm_mesa' ? 'so.1' : [],
   include_directories : incs_gbm,
   c_args : [args_gbm],
   link_args : [ld_args_gc_sections],
