@@ -18,7 +18,9 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-subdir('gtest')
+if with_tests
+  subdir('gtest')
+endif
 subdir('c11/impl')
 subdir('android_stub')
 subdir('util')
