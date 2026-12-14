@@ -983,25 +983,3 @@ PRODUCT_PACKAGES += \
     qti-telephony-common \
     android.hardware.gnss@2.0-service-qti \
     vendor.qti.gnss@3.0-service
-
-# U1 display stack prebuilts (drm_hwcomposer + minigbm/gbm_gralloc rpi5 LOS20 + mesa 23.3.3 self-built)
-# provenance: proprietary_vendor_oppo_PBEM00/README_U1_DISPLAY.md
-PRODUCT_COPY_FILES += \
-    vendor/oppo/PBEM00/proprietary/vendor/bin/hw/android.hardware.graphics.composer@2.4-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.graphics.composer@2.4-service \
-    vendor/oppo/PBEM00/proprietary/vendor/bin/hw/android.hardware.graphics.allocator@4.0-service.minigbm_gbm_mesa:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.graphics.allocator@4.0-service.minigbm_gbm_mesa \
-    vendor/oppo/PBEM00/proprietary/vendor/etc/init/android.hardware.graphics.composer@2.4-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.composer@2.4-service.rc \
-    vendor/oppo/PBEM00/proprietary/vendor/etc/init/android.hardware.graphics.allocator@4.0-service.minigbm_gbm_mesa.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.allocator@4.0-service.minigbm_gbm_mesa.rc \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/hw/hwcomposer.drm.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/hwcomposer.drm.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl.minigbm_gbm_mesa.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/android.hardware.graphics.mapper@4.0-impl.minigbm_gbm_mesa.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/hw/vulkan.freedreno.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/vulkan.freedreno.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/hw/msm_dri.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/msm_dri.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/dri/msm_dri.so:$(TARGET_COPY_OUT_VENDOR)/lib64/dri/msm_dri.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/egl/libEGL_mesa.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libEGL_mesa.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/egl/libGLESv1_CM_mesa.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libGLESv1_CM_mesa.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/egl/libGLESv2_mesa.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libGLESv2_mesa.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/libglapi.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libglapi.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/libdrm.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdrm.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/libgbm_mesa.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libgbm_mesa.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/libgbm_mesa.so.1:$(TARGET_COPY_OUT_VENDOR)/lib64/libgbm_mesa.so.1 \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/libgbm_mesa_wrapper.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libgbm_mesa_wrapper.so \
-    vendor/oppo/PBEM00/proprietary/vendor/lib64/libminigbm_gralloc_gbm_mesa.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libminigbm_gralloc_gbm_mesa.so
