@@ -1,12 +1,8 @@
-# QRTR 三件套启用清单（挂 7.3 内核验收）
+# QRTR 栈集成
 
-本目录源码（qrtr/rmtfs/pd-mapper，andersson 上游 + PBEM00 设备补丁）为 QRTR 传输栈。
-当前内核（4.9，CONFIG_QRTR 未开、无 rmtfs_mem）上**不可运行**：blob 三件套继续服役，
-PRODUCT_PACKAGES 与 blob 退役一律挂到 7.3 内核（CONFIG_QRTR + rmtfs_mem + qrtr-glink
-到 modem 通）实机验收后一次翻转。严禁在 4.9 内核上翻转（rmtfs/pd-mapper 会 crash-loop，
-EFS 服务器缺失将复现 modem 43s SSR 崩环）。
+[qrtr](../opensource/qrtr/)、[rmtfs](../opensource/rmtfs/) 与 [pd-mapper](../opensource/pd-mapper/) 以独立组件维护。设备产品已选择源码模块，依赖内核启用 QRTR、rmtfs_mem 和通往 modem 的 qrtr-glink。不要在缺少这些接口的原厂 4.9 内核上替换 EFS 服务。
 
-## 翻转步骤（7.3 验收通过后）
+## 集成对照（旧提取清单的行号仅供追溯）
 
 1. device.mk 增 `PRODUCT_PACKAGES += qrtr-ns qrtr-cfg qrtr-lookup libqrtr rmtfs pd-mapper`
 2. PBEM00-vendor.mk 删 6 行拷贝规则：pd-mapper(82)/qrtr-cfg(88)/qrtr-lookup(89)/

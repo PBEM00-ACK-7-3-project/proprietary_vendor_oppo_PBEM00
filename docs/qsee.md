@@ -1,6 +1,6 @@
-# QSEE 用户态重建件翻转清单（挂 7.3 内核验收）
+# QSEE 用户态集成
 
-本目录 `qsee/` 源码（vendor blob 逆向重建 + dma-buf heaps 适配）为 PBEM00
+[QSEE 组件](../opensource/qsee/)（vendor blob 逆向重建 + dma-buf heaps 适配）为 PBEM00
 qseecom 用户态栈的源码替代件，覆盖原 blob 三件：
 
 - `bin/qseecomd`（10 项 TZ listener 守护）

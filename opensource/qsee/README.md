@@ -17,22 +17,24 @@ OPPO R17 (PBEM00) lineage-20 vendor blob 的 `qseecomd` / `libQSEEComAPI.so`
 ```
 REPORT.md                  逆向报告：ioctl/TA/listener/sb 所有权全案
                            + 9 条 OPEN 问题收口记录（2026-11-21 全闭）
-src/qsee_lib/              重建 libQSEEComAPI.so（aarch64 交叉，见 Makefile）
-src/qseecomd/              重建 qseecomd（dlopen 真服务库；QSEECOMD_BUILTIN_SERVICES=1
+qsee_lib/                  重建 libQSEEComAPI.so（aarch64 交叉，见 Makefile）
+qseecomd/                  重建 qseecomd（dlopen 真服务库；QSEECOMD_BUILTIN_SERVICES=1
                            时改用内置 listener 桩，仅供实验室）
-src/selftest/              qsee_selftest 探针梯子 S0-S5（heap/版本/sb 边界/
+selftest/                  qsee_selftest 探针梯子 S0-S5（heap/版本/sb 边界/
                            listener/app/modfd 瞬态补丁），S0-S2 不依赖重建库
-work_scripts/              分析脚本（对不可信数据纯结构解析）：服务表重建
+tools/                     分析脚本（对不可信数据纯结构解析）：服务表重建
                            reloc_c7.py（argv 传二进制路径）、handle+0x20
                            消费者扫描 scan_handle_0x20.py（stdin 喂 objdump）
 ```
 
-## 构建（WSL，aarch64 交叉）
+## 构建
 
-```
-cd src/qsee_lib   && make && make check
-cd src/qseecomd   && make && make check
-cd src/selftest   && make && make check
+Android 模块见 [Android.bp](Android.bp)，集成要求见 [QSEE 集成说明](../../docs/qsee.md)。独立交叉构建时，先将组件源码复制到仓外的空构建目录；子目录 Makefile 会就地生成目标文件。从该副本的组件根目录执行：
+
+```sh
+make -C qsee_lib all check
+make -C qseecomd all check
+make -C selftest all check
 ```
 
 原始证据（ColorOS 7.1 vendor 分区抽取物、findings 扫描产物、IDA dump）留在
