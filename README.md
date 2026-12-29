@@ -49,6 +49,8 @@ bash vendor/oppo/PBEM00/opensource/sensors-ssc/sensorlab/build-apk.sh \
 
 [提取清单](https://github.com/PBEM00-ACK-7-3-project/android_device_oppo_PBEM00/blob/lineage-24.0/proprietary-files.txt) 标注的固件来源为 `PBEM00-user 10 QKQ1.190918.001 1638515255 release-keys`。这描述的是存量文件来源，不是目标系统版本，也不表示每个文件都有独立的校验值。
 
+USB 端口和 Gadget 由设备仓的 [TCPM / ConfigFS AIDL 服务](https://github.com/PBEM00-ACK-7-3-project/android_device_oppo_PBEM00/tree/lineage-24.0/usb) 提供，分别对齐 Android 17 的 V4 与 V2。网络共享使用 Android 标准软件/BPF 路径；本仓不再安装旧 `qti`、`dataqti.rc` 和 `ipacm-diag.rc`，避免启动依赖下游 USB/IPA 节点的守护进程。存量提取件是否保留与是否安装是两回事，产品装配以 `PBEM00-vendor.mk` 为准。
+
 替换旧组件时，一并检查提取清单、产品安装规则、依赖旧库的模块、启动项和接口声明。存量文件保留原有权利归属；第三方源码请保留许可证、上游版本和本地修改说明。
 
 ## 提交前检查
