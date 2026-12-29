@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+// Optional lab client; never installed in a product image by default.
+android_app {
+    name: "PBEM00SensorLab",
+    srcs: ["src/**/*.java"],
+    sdk_version: "current",
+    min_sdk_version: "30",
+    dex_preopt: { enabled: false },
+}

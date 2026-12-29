@@ -1,0 +1,26 @@
+SSC Sensors HAL, read-only Registry and SensorLab
+
+The project implementation is licensed under Apache-2.0. The Registry's
+FastRPC wire definitions and interface layout also retain the BSD-3-Clause
+notices in LICENSE.fastrpc. The protocol references are:
+
+  Qualcomm FastRPC, cee3789f0dad7238908acf3c6fded7d17a71ba6a
+  https://github.com/qualcomm/fastrpc
+  inc/listener_buf.h, idl/remotectl.idl, idl/apps_std.idl,
+  src/adsp_default_listener.c, and the listener v2 interface declarations.
+
+  Copyright (c) 2021, Qualcomm Innovation Center, Inc. All rights reserved.
+  Copyright (c) 2024, Qualcomm Innovation Center, Inc. All rights reserved.
+  Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+
+HexagonRPC 3702396f3ef64a9e56af3aabc4d926f7007dd7ea is a reference for the
+public Sensors PD attachment and listener startup sequence. Its implementation
+is GPL-3.0-or-later. No HexagonRPC implementation is copied into this component
+or linked by either service; the Registry implements its own restricted
+marshalling, catalog access and lifecycle using the Linux FastRPC UAPI.
+
+The standalone HAL build compiles the AOSP/Lineage support inputs enumerated in
+sources.txt from the supplied platform source tree. Those files retain their
+upstream Apache-2.0 notices. Generated AIDL, compiler runtimes and other external
+platform inputs retain their respective licenses in the supplying source and
+toolchain distributions. They are not redistributed as prebuilts here.

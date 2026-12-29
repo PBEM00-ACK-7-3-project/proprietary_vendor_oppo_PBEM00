@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: Apache-2.0
+package {
+    default_applicable_licenses: ["sensors_ssc_license"],
+}
+
+license {
+    name: "sensors_ssc_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["LICENSE"],
+}
+
+license {
+    name: "sensors_ssc_rpc_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-BSD-3-Clause"],
+    license_text: ["LICENSE.fastrpc"],
+}
+
+cc_defaults {
+    name: "sensors_ssc_defaults",
+    vendor: true,
+    compile_multilib: "64",
+    cpp_std: "c++20",
+    stl: "libc++_static",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
+
+cc_library_static {
+    name: "libsensors_ssc",
+    defaults: ["sensors_ssc_defaults"],
+    srcs: ["Ssc.cpp", "Mapping.cpp", "Registry.cpp", "Backend.cpp"],
+}
+
+cc_binary {
+    name: "android.hardware.sensors-service.ssc",
+    defaults: ["sensors_ssc_defaults"],
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.sensors-service.ssc.rc"],
+    vintf_fragments: ["android.hardware.sensors-service.ssc.xml"],
+    srcs: ["Sensors.cpp", "main.cpp"],
+    shared_libs: ["libbinder_ndk", "liblog"],
+    static_libs: [
+        "libsensors_ssc",
+        "android.hardware.sensors-V3-ndk",
+        "android.hardware.common-V2-ndk",
+        "android.hardware.common.fmq-V1-ndk",
+        "android.system.suspend-V1-ndk",
+        "libpower",
+        "libfmq",
+        "libutils",
+        "libcutils",
+        "libbase",
+    ],
+}
+
+cc_binary {
+    name: "sns-registry",
+    licenses: ["sensors_ssc_license", "sensors_ssc_rpc_license"],
+    vendor: true,
+    compile_multilib: "64",
+    c_std: "c11",
+    stl: "none",
+    init_rc: ["sns-registry.rc"],
+    srcs: [
+        "listener/sns-listen.c",
+        "listener/packet.c",
+        "listener/stdio_ro.c",
+        "listener/snapshot.c",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror", "-DPBEM00_REGISTRY_SERVICE"],
+    shared_libs: ["liblog"],
+}

@@ -1,0 +1,133 @@
+Sensors SSC source and build inputs
+===================================
+
+Production scope
+----------------
+This component implements a Sensors AIDL V3 HAL over SSC/QRTR and a read-only
+Sensors PD Registry service over FastRPC.
+The source module names describe the mechanism: android.hardware.sensors-service.ssc
+and sns-registry. The framework interface remains ISensors/default, AIDL V3.
+
+No test/probe source, station trace hook, embedded self-test, captured sensor data,
+per-device calibration values, prebuilt library, executable or kernel module is
+included. The optional --preflight path reads readiness metadata and group counts;
+it neither logs calibration values nor registers a Binder service. Device-specific
+source allowlists and hardware selectors constrain the supported event mapping.
+In particular there is no H18 STEP_DETECTOR, H19 is the physical hardware counter,
+and H20 is the firmware geomagnetic rotation vector without host-side smoothing.
+
+The Registry preloads its fixed read-only catalog from the device's existing
+persist records and vendor config, validates the board, drops privileges and
+serves memory-backed callbacks. These are runtime inputs, not source artifacts.
+A pristine persist partition is not provisioned by this component; required
+registry records must already exist. Do not publish a device's persist snapshot.
+
+Protocol references (not linked or vendored implementations)
+-----------------------------------------------------------
+https://github.com/linux-msm/hexagonrpc
+  revision 3702396f3ef64a9e56af3aabc4d926f7007dd7ea
+  Sensors PD attach/listener startup protocol reference.
+  Upstream implementation is GPL-3.0-or-later, not Apache-2.0.
+https://github.com/qualcomm/fastrpc
+  revision cee3789f0dad7238908acf3c6fded7d17a71ba6a
+  idl/remotectl.idl, idl/apps_std.idl, src/adsp_default_listener.c,
+  and listener_buf.h describe the FastRPC v2 wire interface.
+  These referenced interfaces carry Qualcomm BSD-3-Clause notices.
+No hexagonrpc daemon/library or Qualcomm FastRPC C/IDL source is a build input.
+Source header references are preserved; see accompanying license notices for
+upstream reference material. Protocol identifiers are not calibration values.
+
+Frozen AIDL chain
+-----------------
+Generate the complete frozen snapshots with a host AIDL compiler supporting the
+NDK backend, VINTF stability, version/hash and omit_invocation. The exact imports,
+not the highest available version of each API, are used:
+
+  android.hardware.common V2
+    hardware/interfaces/common/aidl/aidl_api/android.hardware.common/2
+    c32ddfdeb69c6e4a8a45519e6f9a39c4b66fd99f
+  android.hardware.common.fmq V1
+    hardware/interfaces/common/fmq/aidl/aidl_api/android.hardware.common.fmq/1
+    6a780550f6e6965d6969fd7964c3ca81b6b0ccdf
+  android.hardware.sensors V3
+    hardware/interfaces/sensors/aidl/aidl_api/android.hardware.sensors/3
+    b051523be857524c99057b69f253a7d0bd295400
+  android.system.suspend V1
+    system/hardware/interfaces/suspend/aidl/aidl_api/android.system.suspend/1
+    082a58c2505b703702f34ab8abcb1d1b5e890be4
+
+Interface upstreams:
+  https://android.googlesource.com/platform/hardware/interfaces
+  https://android.googlesource.com/platform/system/hardware/interfaces
+These frozen file hashes are checked against both .hash and snapshot contents by
+build.py. Version 1 snapshots use the AIDL latest-version hash predecessor token.
+Generated sources and headers are output-only, never committed here.
+
+Actual static platform support inputs
+-------------------------------------
+The standalone recipe compiles upstream platform sources rather than shipping
+private copies of libfmq, libutils, libcutils, libbase or libpower DSOs. The
+platform support source revisions are:
+
+  system/libfmq: f727482ff0c6a26b4c64c5106c62c176415b2d81
+    https://github.com/LineageOS/android_system_libfmq
+  system/core: 65d661b1a536701e8b118be4e9728d7b5ca727c9
+    https://github.com/LineageOS/android_system_core
+  system/libbase: fef4173e19d97cd4b4fc09a06bccbf800d0d3937
+    https://android.googlesource.com/platform/system/libbase
+  hardware/libhardware_legacy: 2a073cd42ec822914ed4e680e7b708485d3a172b
+    https://android.googlesource.com/platform/hardware/libhardware_legacy
+
+SHA-256 of the actual implementation inputs at those source trees:
+cbc48a5121732b3c698dcfc23d42cb9f043ed4e86f2f01edadf91782badaa3f7  system/libfmq/EventFlag.cpp
+ec2e104048baaba9a76edebf4fcc1d8232c532d1120c9490390c88b449507839  system/libfmq/FmqInternal.cpp
+2e4d1d550d9bcabf52ea11a3aef4bb05928cdc0875266fdb715afb23e7803da7  system/core/libutils/SystemClock.cpp
+43657a80d3cac5edc1d88a7933ed8970a0c3f6a2542cb9892cd904003704f745  system/core/libutils/Timers.cpp
+57af5f02dad52316e24f56fa63b65c1fd9a66d19c754e300bd217f8ebb1ea708  system/core/libcutils/native_handle.cpp
+df16f5fa6f9f9b333a63adcc6e96abe2c7417f6de6cfe3635e9edc0a0e50db48  system/core/libcutils/ashmem-dev.cpp
+bd31442798512e50eece711553ec71c1e530a85fe8cc49d080702b32e3d589c7  system/libbase/file.cpp
+5c541bf619439e9a5cb1316c01757cbf46d2362f856c42bee3c0c3b02fb858c0  system/libbase/logging.cpp
+c67cbf09b096a9c759298782211c71ac5991adabd2ea75b4b2b15f541a38cab8  system/libbase/parsebool.cpp
+ea4c3fcf5ad607fe4549b1462e8db39b670edcc38669443c1aca6de2c5da2287  system/libbase/properties.cpp
+12e70fe4ff6eae9825a05514902fae31ca9ec529831594a89dbc84e90b375940  system/libbase/strings.cpp
+9c0716d15e2a514c1f5eb0450a72710822ba88ee32e50c1f35f552a2d730aa60  system/libbase/stringprintf.cpp
+9b3aa047f143265aa185cfb70937dc69c472f532f24405baebcbdd265eecdcf5  system/libbase/threads.cpp
+86dff13349c9ff8e241ca679df196dfee2eb9c6a2fa5c3cfe4c42a165b2b2a48  hardware/libhardware_legacy/power.cpp
+098fd88a51e2e25c1f20514e37d81f39ea83ac175cc50214d25b9c974835e5cd  system/core/libcutils/trace-dev.cpp
+abd6c0bfae09980320b331352654fead972d1003229923268d0fffdc21719de0  system/core/libcutils/properties.cpp
+
+These AOSP/Lineage support files retain their own Apache-2.0 source headers in
+the supplied tree and are not copied or patched here. Header inputs additionally
+come from bionic, frameworks/native (Binder NDK/platform headers),
+system/logging/liblog, libfmq/base, libbase, libutils, libcutils and libhardware.
+An optional separate --headers tree supports an explicitly selected matching
+modern platform header checkout; it is not an SDK/NDK header substitution.
+
+Independent build requirements
+------------------------------
+Invoke python3 -I build.py with explicit --aosp, --clang, --aidl, --crt,
+--system-libs and --out paths. --headers and --sensors-api accept explicit
+alternative platform-header and Sensors V3 snapshot inputs. --out must be outside
+source repositories. No input is downloaded and no machine-specific path is used.
+The recipe needs Python 3, an Android platform LLVM/Clang toolchain (including
+ARM64 platform static libc++, libc++abi, compiler-rt builtins, LLD, llvm-strip and
+llvm-readelf), the platform headers and sources above, and ARM64 Android CRT
+objects crtbegin_dynamic.o, crtbrand.o and crtend_android.o. NDK alone lacks the
+required platform FMQ/power implementations and private platform Binder headers.
+
+The target stable interface directory supplies libbinder_ndk.so, liblog.so,
+libc.so, libm.so and libdl.so from the matching Android system build or suitable
+matching target link stubs. No old VNDK snapshot, libc++ DSO, proprietary sensor
+library, libadsprpc or libsnsapi is a link input. build.py rejects unexpected
+DT_NEEDED and RPATH/RUNPATH entries. It emits only the two production executables
+and their init/VINTF files into a separate install-shaped output directory.
+
+Device integration remains in the Device repository: product selection, executable
+labels, Registry-only FastRPC fd/IOCTL permissions, QRTR socket permissions, board
+selector labels and matching source-built fastrpc kernel module selection. Remove
+the retired multihal, sensors.qti and sscrpcd Sensors PD owner so Registry has one
+owner. Keep module-owned rc/VINTF declarations, including the V3 ISensors instance.
+
+The data path uses blocking QRTR/eventfd readers, a bounded FMQ backlog and no
+normal per-sample trace/log. Registry uses a fixed in-memory catalog, drops
+privileges and has no production lease or polling timer.

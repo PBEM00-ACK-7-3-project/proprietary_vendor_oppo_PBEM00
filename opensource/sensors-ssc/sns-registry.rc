@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# init owns the root-only device open. Never make the secure node world-accessible.
+service vendor.sensors-registry /vendor/bin/sns-registry
+    class hal
+    user system
+    group system
+    capabilities SETUID SETGID
+    file /dev/fastrpc-adsp-secure rw
+    task_profiles ServiceCapacityLow
+    gentle_kill
+    restart_period 5
+
+# Running is not readiness: ISensors checks all eleven SSC groups before publishing.
+on property:init.svc.vendor.sensors-registry=running
+    start vendor.sensors-aidl
+
+on property:init.svc.vendor.sensors-registry=restarting
+    stop vendor.sensors-aidl
+
+on property:init.svc.vendor.sensors-registry=stopped
+    stop vendor.sensors-aidl
+
+on shutdown
+    stop vendor.sensors-aidl
+    stop vendor.sensors-registry

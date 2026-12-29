@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+service vendor.sensors-aidl /vendor/bin/hw/android.hardware.sensors-service.ssc
+    class hal
+    disabled
+    interface aidl android.hardware.sensors.ISensors/default
+    user system
+    group system wakelock
+    capabilities BLOCK_SUSPEND
+    task_profiles ServiceCapacityLow
+    restart_period 10
